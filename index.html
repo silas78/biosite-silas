@@ -103,11 +103,73 @@
 
   footer{margin-top:52px;text-align:center;color:var(--muted);font-size:14px}
   footer .assinatura{font-weight:900;color:var(--navy2);font-size:16px}
+
+  /* ===== Animações ===== */
+  .botao{transition:transform .35s cubic-bezier(.22,1.4,.36,1),box-shadow .3s;will-change:transform}
+  .botao:active{transform:scale(.94)!important}
+  .revelar{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+  .revelar.visivel{opacity:1;transform:none}
+
+  /* Interruptor claro/escuro elástico */
+  .tema{position:absolute;top:20px;right:20px;z-index:3;display:flex;align-items:center;gap:9px;
+        background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.35);border-radius:999px;
+        padding:6px 8px 6px 14px;color:#eaf4ff;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit}
+  .tema .trilho{width:52px;height:28px;border-radius:999px;background:rgba(255,255,255,.22);position:relative;flex:0 0 auto}
+  .tema .bolinha{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;
+                 background:linear-gradient(135deg,#fde68a,#f5b301);box-shadow:0 3px 9px rgba(0,0,0,.35);
+                 transition:left .45s cubic-bezier(.34,1.8,.4,1),width .18s ease}
+  .tema:active .bolinha{width:32px}
+  body.escuro .tema .bolinha{left:27px;background:linear-gradient(135deg,#e0f2fe,#38bdf8)}
+  body.escuro .tema:active .bolinha{left:17px}
+  body.escuro{--bg:#0a1626;--card:#12233a;--fg:#eaf2fb;--muted:#a9bdd4;--line:#22395a;--shadow:0 10px 30px rgba(0,0,0,.4)}
+  body.escuro .grupo-cursos h3{color:#bfe3ff}
+  body.escuro .curso{background:#0d1e33}
+  body.escuro .tag{background:#1d3a5f;color:#bfe3ff}
+  body.escuro .tag.ano{background:#4a3a05;color:#fde68a}
+  body.escuro .contato .icone{background:#1d3a5f}
+  body.escuro footer .assinatura{color:#bfe3ff}
+  body,section,.cartao,.habilidade,.projeto,.curso,.contato .item{transition:background-color .45s ease,color .45s ease,border-color .45s ease}
+
+  /* Aba deslizante dos cursos */
+  .abas{position:relative;display:flex;background:#e3eefb;border:1px solid var(--line);border-radius:999px;
+        padding:5px;margin:20px 0 22px;overflow:hidden}
+  body.escuro .abas{background:#0d1e33}
+  .abas .pilula{position:absolute;top:5px;bottom:5px;border-radius:999px;
+                background:linear-gradient(135deg,var(--navy2),var(--blue));box-shadow:0 6px 16px rgba(29,111,224,.35);
+                transition:left .45s cubic-bezier(.65,0,.25,1.25),width .45s cubic-bezier(.65,0,.25,1.25)}
+  .abas button{position:relative;z-index:1;flex:1;border:none;background:none;cursor:pointer;font-family:inherit;
+               padding:11px 6px;border-radius:999px;font-weight:800;font-size:13.5px;color:var(--muted);
+               transition:color .3s;line-height:1.25}
+  .abas button.ativa{color:#fff}
+  .painel-cursos{display:none}
+  .painel-cursos.ativo{display:block;animation:surgir .45s ease both}
+  @keyframes surgir{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  /* Coração líquido */
+  .curtir{margin-top:22px;display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-family:inherit;
+          background:var(--card);border:2px solid var(--line);border-radius:999px;padding:9px 20px 9px 12px;
+          font-weight:800;font-size:15px;color:var(--fg);box-shadow:var(--shadow);transition:transform .2s}
+  .curtir:active{transform:scale(.94)}
+  .coracao{position:relative;width:34px;height:34px;flex:0 0 auto}
+  .coracao svg{width:34px;height:34px;display:block}
+  .coracao .fundo{fill:#e5edf6;stroke:#c3d2e4;stroke-width:1.6}
+  body.escuro .coracao .fundo{fill:#1d3a5f;stroke:#2c4d78}
+  .coracao .liquido{fill:#e11d48;clip-path:inset(100% 0 0 0);transition:clip-path .9s cubic-bezier(.65,0,.3,1)}
+  .curtir.curtido .liquido{clip-path:inset(0 0 0 0)}
+  .curtir.curtido{border-color:#fda4af;color:#be123c}
+  body.escuro .curtir.curtido{color:#fda4af}
+  .curtir .onda{position:absolute;left:0;right:0;bottom:0;height:8px;pointer-events:none}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+    .revelar{opacity:1;transform:none}
+  }
 </style>
 </head>
 <body>
 
 <header class="hero">
+  <button class="tema" id="tema" type="button" aria-label="Alternar tema claro e escuro"><span id="tema-rotulo">Claro</span><span class="trilho"><span class="bolinha"></span></span></button>
   <img class="foto" src="data:image/jpeg;base64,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" alt="Foto de Silas Avelino">
   <h1>Silas Avelino</h1>
   <p class="cargo">Logística • Automação com IA • Desenvolvimento Low-Code • Infraestrutura</p>
@@ -202,7 +264,13 @@
           <li class="curso">Tecnologia em Logística e Inteligência Artificial — UniFatecie</li>
         </ul>
       </div>
-      <div class="grupo-cursos">
+      <div class="abas" role="tablist" aria-label="Áreas de formação">
+        <span class="pilula" id="pilula"></span>
+        <button type="button" role="tab" class="ativa" data-aba="tec">🤖 Tecnologia &amp; IA</button>
+        <button type="button" role="tab" data-aba="log">📦 Logística &amp; Gestão</button>
+        <button type="button" role="tab" data-aba="out">🏅 Outras</button>
+      </div>
+      <div class="grupo-cursos painel-cursos ativo" data-painel="tec">
         <h3>🤖 Tecnologia, Dados, Nuvem &amp; IA</h3>
         <ul class="cursos">
           <li class="curso">Inteligência Artificial — Certificado em IA <span class="meta"><span class="tag ano">2026</span></span></li>
@@ -219,7 +287,7 @@
           <li class="curso">AWS Cloud Practitioner Essentials — AWS <span class="meta"><span class="tag ano">2022</span></span></li>
         </ul>
       </div>
-      <div class="grupo-cursos">
+      <div class="grupo-cursos painel-cursos" data-painel="log">
         <h3>📦 Logística, Qualidade &amp; Gestão</h3>
         <ul class="cursos">
           <li class="curso">Assistente de Logística — IFRS <span class="meta"><span class="tag">200h</span><span class="tag ano">2024</span></span></li>
@@ -232,7 +300,7 @@
           <li class="curso">Gestão Ágil de Projetos <span class="meta"><span class="tag">20h</span><span class="tag ano">2022</span></span></li>
         </ul>
       </div>
-      <div class="grupo-cursos">
+      <div class="grupo-cursos painel-cursos" data-painel="out">
         <h3>🏅 Outras formações &amp; bootcamps</h3>
         <ul class="cursos">
           <li class="curso">IA para Negócios — Sebrae</li>
@@ -256,7 +324,108 @@
   <footer>
     <p class="assinatura">Silas Avelino</p>
     <p>Logística • Automação com IA • Low-Code • Infraestrutura<br>Itaquaquecetuba / Arujá – SP</p>
+    <button class="curtir" id="curtir" type="button" aria-pressed="false" aria-label="Curtir esta página">
+      <span class="coracao">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="fundo" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" transform="scale(.92) translate(1,0)"/>
+          <path class="liquido" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" transform="scale(.92) translate(1,0)"/>
+        </svg>
+      </span>
+      <span id="curtir-texto">Curtir</span>
+    </button>
   </footer>
 </main>
+
+<script>
+(function(){
+  var reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Tema claro/escuro com bolinha elástica */
+  var tema = document.getElementById('tema');
+  var rotulo = document.getElementById('tema-rotulo');
+  function aplicarTema(escuro){
+    document.body.classList.toggle('escuro', escuro);
+    rotulo.textContent = escuro ? 'Escuro' : 'Claro';
+    try{ localStorage.setItem('biosite-tema', escuro ? 'escuro' : 'claro'); }catch(e){}
+  }
+  var salvo = null;
+  try{ salvo = localStorage.getItem('biosite-tema'); }catch(e){}
+  aplicarTema(salvo ? salvo === 'escuro' : window.matchMedia('(prefers-color-scheme: dark)').matches);
+  tema.addEventListener('click', function(){
+    aplicarTema(!document.body.classList.contains('escuro'));
+  });
+
+  /* Botões ímã (só mouse, desktop) */
+  if(!reduzido && window.matchMedia('(hover: hover) and (pointer: fine)').matches){
+    document.querySelectorAll('.botao').forEach(function(botao){
+      botao.addEventListener('mousemove', function(ev){
+        var r = botao.getBoundingClientRect();
+        var x = ev.clientX - r.left - r.width/2;
+        var y = ev.clientY - r.top - r.height/2;
+        botao.style.transform = 'translate(' + (x*.28) + 'px,' + (y*.38) + 'px) scale(1.04)';
+      });
+      botao.addEventListener('mouseleave', function(){ botao.style.transform = ''; });
+    });
+  }
+
+  /* Revelar ao rolar, em cascata */
+  var alvos = document.querySelectorAll('main section, .habilidade, .projeto, .contato .item');
+  if(reduzido || !('IntersectionObserver' in window)){
+    alvos.forEach(function(el){ el.classList.add('visivel'); });
+  } else {
+    alvos.forEach(function(el){
+      el.classList.add('revelar');
+      var irmaos = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+      el.style.transitionDelay = Math.min(irmaos,5) * 90 + 'ms';
+    });
+    var obs = new IntersectionObserver(function(entradas){
+      entradas.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('visivel'); obs.unobserve(en.target); }
+      });
+    }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    alvos.forEach(function(el){ obs.observe(el); });
+  }
+
+  /* Aba deslizante dos cursos */
+  var pilula = document.getElementById('pilula');
+  var abas = document.querySelectorAll('.abas button');
+  function moverPilula(botao){
+    pilula.style.left = botao.offsetLeft + 'px';
+    pilula.style.width = botao.offsetWidth + 'px';
+  }
+  function ativar(botao){
+    abas.forEach(function(b){ b.classList.toggle('ativa', b === botao); });
+    document.querySelectorAll('.painel-cursos').forEach(function(p){
+      p.classList.toggle('ativo', p.dataset.painel === botao.dataset.aba);
+    });
+    moverPilula(botao);
+  }
+  abas.forEach(function(b){ b.addEventListener('click', function(){ ativar(b); }); });
+  window.addEventListener('resize', function(){
+    var ativa = document.querySelector('.abas button.ativa');
+    if(ativa) moverPilula(ativa);
+  });
+  requestAnimationFrame(function(){
+    var ativa = document.querySelector('.abas button.ativa');
+    if(ativa) moverPilula(ativa);
+  });
+
+  /* Coração líquido */
+  var curtir = document.getElementById('curtir');
+  var texto = document.getElementById('curtir-texto');
+  function aplicarCurtida(on){
+    curtir.classList.toggle('curtido', on);
+    curtir.setAttribute('aria-pressed', on ? 'true' : 'false');
+    texto.textContent = on ? 'Curtido ❤️' : 'Curtir';
+    try{ localStorage.setItem('biosite-curtida', on ? '1' : '0'); }catch(e){}
+  }
+  var curtidaSalva = null;
+  try{ curtidaSalva = localStorage.getItem('biosite-curtida'); }catch(e){}
+  if(curtidaSalva === '1') aplicarCurtida(true);
+  curtir.addEventListener('click', function(){
+    aplicarCurtida(!curtir.classList.contains('curtido'));
+  });
+})();
+</script>
 </body>
 </html>

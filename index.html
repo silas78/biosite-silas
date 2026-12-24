@@ -7,17 +7,20 @@
 <meta name="description" content="Silas Avelino — logística, automação com IA, desenvolvimento low-code e infraestrutura em Arujá, SP. Graduando em Logística e Inteligência Artificial pela UniFatecie.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#fffef2; --ink:#1c1a14; --muted:#6b675a; --line:#e8e2cc;
-  --mustard:#e3b93c; --mustard-dark:#b98f14; --mustard-soft:#fbf0cd;
-  --surface:#ffffff;
+  /* 3 cores + 1 fonte: 60% Tile White, 30% Cobalt, 10% Tram Yellow */
+  --bg:#F5F3EC; --ink:#2845E0;
+  --muted:color-mix(in srgb,#2845E0 72%,#F5F3EC);
+  --line:color-mix(in srgb,#2845E0 28%,#F5F3EC);
+  --mustard:#FFD23C; --mustard-dark:#2845E0; --mustard-soft:#FFD23C;
+  --surface:#F5F3EC;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-family:"Unbounded",sans-serif;font-weight:400;
   background:var(--bg);color:var(--ink);line-height:1.55;
   -webkit-font-smoothing:antialiased;
 }
@@ -41,15 +44,15 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--mustard);outline-of
   border:3px solid var(--ink);
 }
 h1{
-  font-family:"Oswald","Arial Narrow",Impact,-apple-system,sans-serif;
-  font-size:clamp(30px,9vw,40px);font-weight:700;line-height:1.12;
+  font-family:"Unbounded",sans-serif;
+  font-size:clamp(25px,7.5vw,34px);font-weight:700;line-height:1.12;
   letter-spacing:.01em;text-transform:uppercase;margin-top:26px;text-wrap:balance;
 }
 .subtitle{font-size:15.5px;color:var(--muted);margin-top:10px;text-wrap:balance}
 .degree-highlight{
   display:inline-block;margin-top:16px;padding:8px 16px;border-radius:999px;
-  background:var(--mustard-soft);border:1px solid var(--mustard);
-  font-size:13.5px;font-weight:650;color:var(--ink);text-wrap:balance;
+  background:var(--mustard-soft);border:1.5px solid var(--ink);
+  font-size:12.5px;font-weight:650;color:var(--ink);text-wrap:balance;
 }
 .socials{display:flex;justify-content:center;gap:14px;margin-top:22px}
 .socials a{
@@ -57,6 +60,7 @@ h1{
   border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;
   transition:background .25s ease,transform .25s ease;
 }
+.socials a:hover{background:var(--mustard)}
 .socials a:active{transform:scale(.94)}
 .socials svg{width:19px;height:19px}
 .divider{border:0;border-top:1px solid var(--line);margin:30px 0 4px}
@@ -70,6 +74,7 @@ h1{
   font-size:15.5px;font-weight:650;text-align:center;
   transition:background .25s ease,transform .25s ease;
 }
+.pill-btn:hover{background:var(--mustard)}
 .pill-btn:active{transform:scale(.985)}
 .pill-btn svg{width:19px;height:19px;flex:none}
 .pill-btn small{font-weight:500;color:var(--muted);font-size:13px}
@@ -77,8 +82,8 @@ h1{
 /* seções */
 section{margin-top:42px}
 .section-label{
-  font-family:"Oswald","Arial Narrow",Impact,sans-serif;
-  font-size:19px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  font-family:"Unbounded",sans-serif;
+  font-size:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
   margin-bottom:16px;display:flex;align-items:center;gap:12px;
 }
 .section-label::after{content:"";flex:1;height:2px;background:var(--mustard);border-radius:999px}
@@ -94,15 +99,15 @@ section{margin-top:42px}
   font-size:13px;font-weight:550;padding:6px 12px;border-radius:999px;
   background:var(--surface);border:1px solid var(--line);
 }
-.chip.strong{background:var(--mustard-soft);border-color:var(--mustard);font-weight:650}
+.chip.strong{background:var(--mustard-soft);border-color:var(--ink);font-weight:650}
 
 .projects{display:flex;flex-direction:column;gap:12px}
-.project{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--mustard);border-radius:14px;padding:16px 18px}
+.project{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--mustard);border-radius:14px;padding:16px 18px}
 .project h3{font-size:15.5px;font-weight:700}
 .project h3 a{color:inherit;text-decoration:none}
 .project p{font-size:14px;color:var(--muted);margin-top:5px}
 
-.degree{background:var(--mustard-soft);border:1px solid var(--mustard);border-radius:14px;padding:15px 18px;margin-bottom:22px}
+.degree{background:var(--mustard-soft);border:1.5px solid var(--ink);border-radius:14px;padding:15px 18px;margin-bottom:22px}
 .degree .tag{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mustard-dark)}
 .degree p{font-size:15px;font-weight:650;margin-top:3px}
 .degree span{color:var(--muted);font-weight:500}
@@ -122,7 +127,7 @@ section{margin-top:42px}
 .contact .value{font-size:14.5px;font-weight:600;overflow-wrap:anywhere}
 
 footer{text-align:center;margin-top:48px;color:var(--muted);font-size:13.5px}
-footer .handle{font-family:"Oswald","Arial Narrow",Impact,sans-serif;font-size:16px;font-weight:600;letter-spacing:.04em;color:var(--ink);text-transform:uppercase}
+footer .handle{font-family:"Unbounded",sans-serif;font-size:16px;font-weight:600;letter-spacing:.04em;color:var(--ink);text-transform:uppercase}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
